@@ -3,7 +3,6 @@ pipeline {
 
   environment {
     PROJECT_DIR = "project-2-pipeline-jenkinsfile"
-    PM2_APP_NAME = "project-2-app"
     EMAIL_TO = "venkatesangunaraj@gmail.com"
   }
 
@@ -34,30 +33,6 @@ pipeline {
         }
       }
     }
-
-    stage('Deploy with PM2') {
-      when {
-        expression { currentBuild.currentResult == 'SUCCESS' }
-      }
-      steps {
-        dir("${PROJECT_DIR}") {
-          sh '''
-            export PATH=$PATH:/usr/local/bin
-            echo "Deploying app using PM2..."
-
-            if pm2 list | grep -q "${PM2_APP_NAME}"; then
-              echo "App exists -> Restarting..."
-              pm2 restart "${PM2_APP_NAME}"
-            else
-              echo "App not found -> Starting..."
-              pm2 start index.js --name "${PM2_APP_NAME}"
-            fi
-
-            pm2 save
-          '''
-        }
-      }
-    }
   }
 
   post {
@@ -73,3 +48,4 @@ pipeline {
     }
   }
 }
+
